@@ -1,6 +1,10 @@
-#include <iostream>
+#include "Aether/Core/Application.h"
 
-int main() {
-    std::cout << "Welcome to Aether Engine!" << std::endl;
+int main()
+{
+    Aether::Application app;
+
+    app.Run();
+
     return 0;
 }
