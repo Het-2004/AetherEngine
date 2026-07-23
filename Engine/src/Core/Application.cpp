@@ -1,11 +1,12 @@
 #include "Aether/Core/Application.h"
 
 #include <GLFW/glfw3.h>
-
+#include "Aether/Core/FileSystem.h"
 #include "Aether/Core/Log.h"
 #include "Aether/Core/Time.h"
 #include "Aether/Input/Input.h"
 #include "Aether/Renderer/Renderer.h"
+#include "Aether/Core/AssetManager.h"
 
 namespace Aether
 {
@@ -24,6 +25,10 @@ namespace Aether
             AE_FATAL("Failed to create application window.");
             return;
         }
+
+        AE_INFO(FileSystem::GetShaderPath("Basic.vert"));
+        AE_INFO(AssetManager::GetVertexShader("Basic"));
+        AE_INFO(AssetManager::GetFragmentShader("Basic"));
 
         AE_INFO("Application Started");
 

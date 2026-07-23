@@ -24,6 +24,6 @@ namespace Aether
         static unsigned int s_VAO;
         static unsigned int s_VBO;
 
-        static std::unique_ptr<Shader> s_Shader;
+        static std::shared_ptr<Shader> s_Shader;
     };
 }

@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <sstream>
+#include <unordered_map>
 
 #include <glad/glad.h>
 
@@ -26,6 +27,8 @@ namespace Aether
 
             return stream.str();
         }
+
+        std::unordered_map<std::string, int> s_UniformCache;
     }
 
     Shader::Shader()
@@ -41,8 +44,7 @@ namespace Aether
         }
     }
 
-    unsigned int Shader::CompileShader(unsigned int type,
-        const std::string& source)
+    unsigned int Shader::CompileShader(unsigned int type, const std::string& source)
     {
         GLuint shader = glCreateShader(type);
 
@@ -103,7 +105,8 @@ namespace Aether
         {
             char infoLog[1024];
 
-            glGetProgramInfoLog(m_RendererID,
+            glGetProgramInfoLog(
+                m_RendererID,
                 sizeof(infoLog),
                 nullptr,
                 infoLog);
@@ -158,4 +161,56 @@ namespace Aether
         glUseProgram(0);
     }
 
+    int Shader::GetUniformLocation(const std::string& name)
+    {
+        auto it = s_UniformCache.find(name);
+
+        if (it != s_UniformCache.end())
+            return it->second;
+
+        int location = glGetUniformLocation(
+            m_RendererID,
+            name.c_str());
+
+        s_UniformCache[name] = location;
+
+        return location;
+    }
+
+    void Shader::SetInt(const std::string& name, int value)
+    {
+        Bind();
+        glUniform1i(GetUniformLocation(name), value);
+    }
+
+    void Shader::SetFloat(const std::string& name, float value)
+    {
+        Bind();
+        glUniform1f(GetUniformLocation(name), value);
+    }
+
+    void Shader::SetVec2(const std::string& name, float x, float y)
+    {
+        Bind();
+        glUniform2f(GetUniformLocation(name), x, y);
+    }
+
+    void Shader::SetVec3(const std::string& name,
+        float x,
+        float y,
+        float z)
+    {
+        Bind();
+        glUniform3f(GetUniformLocation(name), x, y, z);
+    }
+
+    void Shader::SetVec4(const std::string& name,
+        float x,
+        float y,
+        float z,
+        float w)
+    {
+        Bind();
+        glUniform4f(GetUniformLocation(name), x, y, z, w);
+    }
 }

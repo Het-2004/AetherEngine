@@ -10,16 +10,46 @@ namespace Aether
         Shader();
         ~Shader();
 
-        // Load shader from source strings
-        bool Load(const std::string& vertexSource,
+        bool Load(
+            const std::string& vertexSource,
             const std::string& fragmentSource);
 
-        // Load shader from files
-        bool LoadFromFiles(const std::string& vertexPath,
+        bool LoadFromFiles(
+            const std::string& vertexPath,
             const std::string& fragmentPath);
 
         void Bind() const;
         void Unbind() const;
+
+        // =====================
+        // Uniforms
+        // =====================
+
+        void SetInt(
+            const std::string& name,
+            int value);
+
+        void SetFloat(
+            const std::string& name,
+            float value);
+
+        void SetVec2(
+            const std::string& name,
+            float x,
+            float y);
+
+        void SetVec3(
+            const std::string& name,
+            float x,
+            float y,
+            float z);
+
+        void SetVec4(
+            const std::string& name,
+            float x,
+            float y,
+            float z,
+            float w);
 
         unsigned int GetRendererID() const
         {
@@ -27,8 +57,12 @@ namespace Aether
         }
 
     private:
-        unsigned int CompileShader(unsigned int type,
+        unsigned int CompileShader(
+            unsigned int type,
             const std::string& source);
+
+        int GetUniformLocation(
+            const std::string& name);
 
     private:
         unsigned int m_RendererID;

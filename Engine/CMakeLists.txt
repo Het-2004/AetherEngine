@@ -1,32 +1,61 @@
-add_library(AetherEngine STATIC
-    src/Engine.cpp
-    src/Core/Application.cpp
-    src/Core/Time.cpp
-    src/Core/Log.cpp
-    src/Window/Window.cpp
-    src/Renderer/Renderer.cpp
-    src/Renderer/OpenGLContext.cpp
-    src/Input/Input.cpp
-    src/Renderer/Shader.cpp
+add_library(AetherEngine STATIC)
 
+target_sources(AetherEngine
+    PRIVATE
+        # =========================
+        # Engine
+        # =========================
+        src/Engine.cpp
 
- "include/Aether/Renderer/ShaderLibrary.h" "src/Renderer/ShaderLibrary.cpp")
+        # =========================
+        # Core
+        # =========================
+        src/Core/Application.cpp
+        src/Core/AssetManager.cpp
+        src/Core/FileSystem.cpp
+        src/Core/Log.cpp
+        src/Core/Time.cpp
+
+        # =========================
+        # Window
+        # =========================
+        src/Window/Window.cpp
+
+        # =========================
+        # Input
+        # =========================
+        src/Input/Input.cpp
+
+        # =========================
+        # Renderer
+        # =========================
+        src/Renderer/Renderer.cpp
+        src/Renderer/Shader.cpp
+        src/Renderer/ShaderLibrary.cpp
+        src/Renderer/GraphicsContext.cpp
+        src/Renderer/OpenGLContext.cpp
+        src/Renderer/Texture.cpp
+        src/Renderer/VertexBuffer.cpp
+        src/Renderer/IndexBuffer.cpp
+        src/Renderer/vertexArray.cpp
+        src/Renderer/Camera.cpp
+
+        # =========================
+        # Third Party
+        # =========================
+        ../ThirdParty/stb/stb_image.cpp
+ "include/Aether/Renderer/BufferLayout.h")
 
 target_include_directories(AetherEngine
     PUBLIC
         include
+        ../ThirdParty/glad/include
+        ../ThirdParty/glfw/include
+        ../ThirdParty/stb
 )
 
 target_link_libraries(AetherEngine
     PUBLIC
-        glfw
         glad
-)
-
-target_sources(AetherEngine
-    PRIVATE
-        src/Core/Application.cpp
-        src/Core/Log.cpp
-        src/Renderer/Renderer.cpp
-        src/Renderer/Shader.cpp
+        glfw
 )
