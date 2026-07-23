@@ -1,32 +1,56 @@
-#include <iostream>
 #include "Aether/Core/Application.h"
 
-namespace Aether 
+#include "Aether/Input/Input.h"
+#include "Aether/Renderer/Renderer.h"
+
+namespace Aether
 {
-	Application::Application()
-	{
-		std::cout << "Application Created \n";
-	}
+    Application::Application()
+    {
+    }
 
-	Application:: ~Application()
-	{
-		std::cout << "Application Destroyed \n";
-	}
+    Application::~Application()
+    {
+    }
 
-	void Application::Initialize()
-	{
-		std::cout << "Initializing Enngine...\n";
-	}
+    void Application::Run()
+    {
+        // Create the application window
+        if (!m_Window.Create(1280, 720, "AetherEngine"))
+        {
+            return;
+        }
 
-	void Application::Shutdown()
-	{
-		std::cout << "Shutting down Engine...\n";
-	}
+        // Give the Input system access to the GLFW window
+        Input::SetWindow(m_Window.GetNativeWindow());
 
-	void Application::Run()
-	{
-		Initialize();
-		std::cout << "Running AetherEngine...\n";
-		Shutdown();
-	}
+        // Initialize the renderer
+        if (!Renderer::Init())
+        {
+            return;
+        }
+
+        // Main game loop
+        while (!m_Window.ShouldClose())
+        {
+            // Close when Escape is pressed
+            if (Input::IsKeyPressed(Key::Escape))
+            {
+                break;
+            }
+
+            Renderer::BeginFrame();
+
+            // Future:
+            // Scene.Update();
+            // Physics.Update();
+            // Renderer.DrawScene();
+
+            Renderer::EndFrame();
+
+            m_Window.Update();
+        }
+
+        Renderer::Shutdown();
+    }
 }

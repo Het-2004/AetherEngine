@@ -1,15 +1,18 @@
 #pragma once
 
-namespace Aether {
-	class Application
-	{
-	public:
-		Application();
-		~Application();
-		void Run();
+#include "Aether/Window/Window.h"
 
-	private:
-		void Initialize();
-		void Shutdown();
-	};
+namespace Aether
+{
+    class Application
+    {
+    public:
+        Application();
+        ~Application();
+
+        void Run();
+
+    private:
+        Window m_Window;
+    };
 }
