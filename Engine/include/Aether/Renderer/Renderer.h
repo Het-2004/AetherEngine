@@ -1,7 +1,11 @@
 #pragma once
 
+#include <memory>
+
 namespace Aether
 {
+    class Shader;
+
     class Renderer
     {
     public:
@@ -12,5 +16,14 @@ namespace Aether
         static void EndFrame();
 
         static void Shutdown();
+
+    private:
+        static void CreateTriangle();
+
+    private:
+        static unsigned int s_VAO;
+        static unsigned int s_VBO;
+
+        static std::unique_ptr<Shader> s_Shader;
     };
 }

@@ -1,5 +1,9 @@
 #include "Aether/Core/Application.h"
 
+#include <GLFW/glfw3.h>
+
+#include "Aether/Core/Log.h"
+#include "Aether/Core/Time.h"
 #include "Aether/Input/Input.h"
 #include "Aether/Renderer/Renderer.h"
 
@@ -15,36 +19,42 @@ namespace Aether
 
     void Application::Run()
     {
-        // Create the application window
-        if (!m_Window.Create(1280, 720, "AetherEngine"))
+        if (!m_Window.Create(1280, 720, "Aether Engine"))
         {
+            AE_FATAL("Failed to create application window.");
             return;
         }
 
-        // Give the Input system access to the GLFW window
+        AE_INFO("Application Started");
+
         Input::SetWindow(m_Window.GetNativeWindow());
 
-        // Initialize the renderer
-        if (!Renderer::Init())
-        {
-            return;
-        }
+        Renderer::Init();
 
-        // Main game loop
+        AE_INFO("Renderer Initialized");
+
+        // Logger Test
+        AE_TRACE("Trace Message");
+        AE_DEBUG("Debug Message");
+        AE_INFO("Info Message");
+        AE_WARN("Warning Message");
+        AE_ERROR("Error Message");
+        AE_FATAL("Fatal Message");
+
         while (!m_Window.ShouldClose())
         {
-            // Close when Escape is pressed
-            if (Input::IsKeyPressed(Key::Escape))
+            Time::Update();
+
+            if (m_Window.ShouldClose())
             {
                 break;
             }
 
             Renderer::BeginFrame();
 
-            // Future:
-            // Scene.Update();
-            // Physics.Update();
-            // Renderer.DrawScene();
+            // -----------------------
+            // Game Update
+            // -----------------------
 
             Renderer::EndFrame();
 
@@ -52,5 +62,7 @@ namespace Aether
         }
 
         Renderer::Shutdown();
+
+        AE_INFO("Application Shutdown");
     }
 }

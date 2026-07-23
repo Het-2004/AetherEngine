@@ -2,6 +2,7 @@
 
 #include "Aether/Window/Window.h"
 #include "Aether/Renderer/OpenGLContext.h"
+#define GetCurrerntTime GetTickCount
 
 namespace Aether
 {
