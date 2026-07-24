@@ -1,29 +1,51 @@
 #pragma once
 
-#include "Aether/Renderer/VertexBuffer.h"
+#include <memory>
+#include <vector>
 
 namespace Aether
 {
+    class VertexBuffer;
+    class IndexBuffer;
+
     class VertexArray
     {
     public:
-        VertexArray();
-        ~VertexArray();
 
-        VertexArray(const VertexArray&) = delete;
-        VertexArray& operator=(const VertexArray&) = delete;
+        virtual ~VertexArray() = default;
 
-        void Bind() const;
-        void Unbind() const;
+        //--------------------------------------------------------
+        // Factory
+        //--------------------------------------------------------
 
-        void AddVertexBuffer(const VertexBuffer& vertexBuffer);
+        static std::shared_ptr<VertexArray> Create();
 
-        unsigned int GetRendererID() const
-        {
-            return m_RendererID;
-        }
+        //--------------------------------------------------------
+        // Bind
+        //--------------------------------------------------------
 
-    private:
-        unsigned int m_RendererID;
+        virtual void Bind() const = 0;
+
+        virtual void Unbind() const = 0;
+
+        //--------------------------------------------------------
+        // Buffers
+        //--------------------------------------------------------
+
+        virtual void AddVertexBuffer(
+            const std::shared_ptr<VertexBuffer>& vertexBuffer) = 0;
+
+        virtual void SetIndexBuffer(
+            const std::shared_ptr<IndexBuffer>& indexBuffer) = 0;
+
+        //--------------------------------------------------------
+        // Accessors
+        //--------------------------------------------------------
+
+        virtual const std::vector<std::shared_ptr<VertexBuffer>>&
+            GetVertexBuffers() const = 0;
+
+        virtual const std::shared_ptr<IndexBuffer>&
+            GetIndexBuffer() const = 0;
     };
 }

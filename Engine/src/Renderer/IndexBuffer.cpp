@@ -1,45 +1,16 @@
 #include "Aether/Renderer/IndexBuffer.h"
-
-#include <glad/glad.h>
+#include "Aether/Renderer/OpenGLIndexBuffer.h"
 
 namespace Aether
 {
-    IndexBuffer::IndexBuffer(const unsigned int* indices,
-        unsigned int count)
-        : m_RendererID(0),
-        m_Count(count)
+
+    std::shared_ptr<IndexBuffer> IndexBuffer::Create(
+        const uint32_t* indices,
+        uint32_t count)
     {
-        glGenBuffers(1, &m_RendererID);
-
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,
-            m_RendererID);
-
-        glBufferData(
-            GL_ELEMENT_ARRAY_BUFFER,
-            count * sizeof(unsigned int),
+        return std::make_shared<OpenGLIndexBuffer>(
             indices,
-            GL_STATIC_DRAW);
+            count);
     }
 
-    IndexBuffer::~IndexBuffer()
-    {
-        if (m_RendererID != 0)
-        {
-            glDeleteBuffers(1, &m_RendererID);
-        }
-    }
-
-    void IndexBuffer::Bind() const
-    {
-        glBindBuffer(
-            GL_ELEMENT_ARRAY_BUFFER,
-            m_RendererID);
-    }
-
-    void IndexBuffer::Unbind() const
-    {
-        glBindBuffer(
-            GL_ELEMENT_ARRAY_BUFFER,
-            0);
-    }
 }

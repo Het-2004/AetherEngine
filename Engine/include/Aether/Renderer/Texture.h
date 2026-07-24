@@ -1,53 +1,30 @@
 #pragma once
 
+#include <cstdint>
+#include <memory>
 #include <string>
 
 namespace Aether
 {
+
     class Texture
     {
     public:
-        Texture();
-        ~Texture();
+        virtual ~Texture() = default;
 
-        Texture(const Texture&) = delete;
-        Texture& operator=(const Texture&) = delete;
+        static std::shared_ptr<Texture> Create(
+            const std::string& filepath);
 
-        bool Load(const std::string& filePath);
+        virtual uint32_t GetWidth() const = 0;
+        virtual uint32_t GetHeight() const = 0;
 
-        void Bind(unsigned int slot = 0) const;
-        void Unbind() const;
+        virtual uint32_t GetRendererID() const = 0;
 
-        unsigned int GetRendererID() const
-        {
-            return m_RendererID;
-        }
+        virtual const std::string& GetPath() const = 0;
 
-        int GetWidth() const
-        {
-            return m_Width;
-        }
+        virtual void Bind(uint32_t slot = 0) const = 0;
 
-        int GetHeight() const
-        {
-            return m_Height;
-        }
-
-        int GetChannels() const
-        {
-            return m_Channels;
-        }
-
-        bool IsLoaded() const
-        {
-            return m_RendererID != 0;
-        }
-
-    private:
-        unsigned int m_RendererID;
-
-        int m_Width;
-        int m_Height;
-        int m_Channels;
+        virtual bool operator==(const Texture& other) const = 0;
     };
+
 }

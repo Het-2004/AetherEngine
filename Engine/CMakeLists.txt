@@ -37,14 +37,14 @@ target_sources(AetherEngine
         src/Renderer/Texture.cpp
         src/Renderer/VertexBuffer.cpp
         src/Renderer/IndexBuffer.cpp
-        src/Renderer/vertexArray.cpp
+        "src/Renderer/VertexArray.cpp"
         src/Renderer/Camera.cpp
 
         # =========================
         # Third Party
         # =========================
         ../ThirdParty/stb/stb_image.cpp
- "include/Aether/Renderer/BufferLayout.h")
+ "include/Aether/Renderer/BufferLayout.h" "include/Aether/Renderer/OpenGLShader.h" "src/Renderer/OpenGLShader.cpp")
 
 target_include_directories(AetherEngine
     PUBLIC

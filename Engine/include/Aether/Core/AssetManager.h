@@ -4,28 +4,81 @@
 #include <string>
 #include <unordered_map>
 
-#include "Aether/Renderer/Shader.h"
-
 namespace Aether
 {
+    class Shader;
+    class Texture;
+
     class AssetManager
     {
     public:
-        static std::shared_ptr<Shader> LoadShader(const std::string& shaderName);
 
-        static std::shared_ptr<Shader> GetShader(const std::string& shaderName);
+        // Singleton access
+        static AssetManager& Get();
 
-        static void Shutdown();
+        // Initialize / Shutdown
+        void Initialize();
+        void Shutdown();
 
-        static std::string GetVertexShader(const std::string& shaderName);
-        static std::string GetFragmentShader(const std::string& shaderName);
+        //--------------------------------------------------------
+        // Shaders
+        //--------------------------------------------------------
 
-        static std::string GetTexture(const std::string& textureName);
-        static std::string GetModel(const std::string& modelName);
-        static std::string GetFont(const std::string& fontName);
-        static std::string GetAudio(const std::string& audioName);
+        bool LoadShader(
+            const std::string& name,
+            const std::string& vertexPath,
+            const std::string& fragmentPath);
+
+        std::shared_ptr<Shader> GetShader(
+            const std::string& name);
+
+        bool HasShader(
+            const std::string& name) const;
+
+        void RemoveShader(
+            const std::string& name);
+
+        //--------------------------------------------------------
+        // Textures
+        //--------------------------------------------------------
+
+        bool LoadTexture(
+            const std::string& name,
+            const std::string& path);
+
+        std::shared_ptr<Texture> GetTexture(
+            const std::string& name);
+
+        bool HasTexture(
+            const std::string& name) const;
+
+        void RemoveTexture(
+            const std::string& name);
+
+        //--------------------------------------------------------
+        // General
+        //--------------------------------------------------------
+
+        void Clear();
 
     private:
-        static std::unordered_map<std::string, std::shared_ptr<Shader>> s_Shaders;
+
+        AssetManager() = default;
+        ~AssetManager() = default;
+
+        AssetManager(const AssetManager&) = delete;
+        AssetManager& operator=(const AssetManager&) = delete;
+
+    private:
+
+        static AssetManager* s_Instance;
+
+        std::unordered_map<
+            std::string,
+            std::shared_ptr<Shader>> m_Shaders;
+
+        std::unordered_map<
+            std::string,
+            std::shared_ptr<Texture>> m_Textures;
     };
 }

@@ -1,35 +1,49 @@
 #pragma once
 
-#include <string>
+#include <memory>
+
+#include <spdlog/spdlog.h>
+#include <spdlog/fmt/ostr.h>
 
 namespace Aether
 {
     class Log
     {
     public:
-        static void Trace(const std::string& message);
-        static void Debug(const std::string& message);
-        static void Info(const std::string& message);
-        static void Warn(const std::string& message);
-        static void Error(const std::string& message);
-        static void Fatal(const std::string& message);
+        static void Init();
+
+        static std::shared_ptr<spdlog::logger>& GetCoreLogger()
+        {
+            return s_CoreLogger;
+        }
+
+        static std::shared_ptr<spdlog::logger>& GetClientLogger()
+        {
+            return s_ClientLogger;
+        }
 
     private:
-        static void SetConsoleColor(unsigned short color);
-        static void ResetConsoleColor();
-
-        static std::string GetTimeString();
-
-        static void Print(
-            const char* level,
-            unsigned short color,
-            const std::string& message);
+        static std::shared_ptr<spdlog::logger> s_CoreLogger;
+        static std::shared_ptr<spdlog::logger> s_ClientLogger;
     };
 }
 
-#define AE_TRACE(message) ::Aether::Log::Trace(message)
-#define AE_DEBUG(message) ::Aether::Log::Debug(message)
-#define AE_INFO(message)  ::Aether::Log::Info(message)
-#define AE_WARN(message)  ::Aether::Log::Warn(message)
-#define AE_ERROR(message) ::Aether::Log::Error(message)
-#define AE_FATAL(message) ::Aether::Log::Fatal(message)
+//--------------------------------------------------
+// Core Logger Macros
+//--------------------------------------------------
+
+#define AE_CORE_TRACE(...)     ::Aether::Log::GetCoreLogger()->trace(__VA_ARGS__)
+#define AE_CORE_INFO(...)      ::Aether::Log::GetCoreLogger()->info(__VA_ARGS__)
+#define AE_CORE_WARN(...)      ::Aether::Log::GetCoreLogger()->warn(__VA_ARGS__)
+#define AE_CORE_ERROR(...)     ::Aether::Log::GetCoreLogger()->error(__VA_ARGS__)
+#define AE_CORE_CRITICAL(...)  ::Aether::Log::GetCoreLogger()->critical(__VA_ARGS__)
+
+//--------------------------------------------------
+// Client Logger Macros
+//--------------------------------------------------
+
+#define AE_TRACE(...)          ::Aether::Log::GetClientLogger()->trace(__VA_ARGS__)
+#define AE_INFO(...)           ::Aether::Log::GetClientLogger()->info(__VA_ARGS__)
+#define AE_WARN(...)           ::Aether::Log::GetClientLogger()->warn(__VA_ARGS__)
+#define AE_ERROR(...)          ::Aether::Log::GetClientLogger()->error(__VA_ARGS__)
+#define AE_CRITICAL(...)       ::Aether::Log::GetClientLogger()->critical(__VA_ARGS__)

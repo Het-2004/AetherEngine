@@ -1,73 +1,50 @@
 #include "Aether/Core/Application.h"
 
-#include <GLFW/glfw3.h>
-#include "Aether/Core/FileSystem.h"
 #include "Aether/Core/Log.h"
-#include "Aether/Core/Time.h"
-#include "Aether/Input/Input.h"
-#include "Aether/Renderer/Renderer.h"
-#include "Aether/Core/AssetManager.h"
 
 namespace Aether
 {
-    Application::Application()
+    Application::Application(const std::string& name)
+        : m_Name(name)
     {
+        AE_CORE_INFO("Application '{}' created.", m_Name);
     }
 
-    Application::~Application()
+    void Application::OnInit()
     {
+        AE_CORE_INFO("Application '{}' initialized.", m_Name);
     }
 
-    void Application::Run()
+    void Application::OnUpdate()
     {
-        if (!m_Window.Create(1280, 720, "Aether Engine"))
-        {
-            AE_FATAL("Failed to create application window.");
-            return;
-        }
+        // Default implementation.
+        // Override this in your game/application.
+    }
 
-        AE_INFO(FileSystem::GetShaderPath("Basic.vert"));
-        AE_INFO(AssetManager::GetVertexShader("Basic"));
-        AE_INFO(AssetManager::GetFragmentShader("Basic"));
+    void Application::OnRender()
+    {
+        // Default implementation.
+        // Override this in your game/application.
+    }
 
-        AE_INFO("Application Started");
+    void Application::OnShutdown()
+    {
+        AE_CORE_INFO("Application '{}' shutting down.", m_Name);
+    }
 
-        Input::SetWindow(m_Window.GetNativeWindow());
+    void Application::Close()
+    {
+        m_Running = false;
+        AE_CORE_INFO("Application '{}' requested shutdown.", m_Name);
+    }
 
-        Renderer::Init();
+    bool Application::IsRunning() const
+    {
+        return m_Running;
+    }
 
-        AE_INFO("Renderer Initialized");
-
-        // Logger Test
-        AE_TRACE("Trace Message");
-        AE_DEBUG("Debug Message");
-        AE_INFO("Info Message");
-        AE_WARN("Warning Message");
-        AE_ERROR("Error Message");
-        AE_FATAL("Fatal Message");
-
-        while (!m_Window.ShouldClose())
-        {
-            Time::Update();
-
-            if (m_Window.ShouldClose())
-            {
-                break;
-            }
-
-            Renderer::BeginFrame();
-
-            // -----------------------
-            // Game Update
-            // -----------------------
-
-            Renderer::EndFrame();
-
-            m_Window.Update();
-        }
-
-        Renderer::Shutdown();
-
-        AE_INFO("Application Shutdown");
+    const std::string& Application::GetName() const
+    {
+        return m_Name;
     }
 }

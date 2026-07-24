@@ -1,70 +1,81 @@
 #pragma once
 
+#include <glm/glm.hpp>
+
+#include <memory>
 #include <string>
 
 namespace Aether
 {
+
     class Shader
     {
     public:
-        Shader();
-        ~Shader();
 
-        bool Load(
+        virtual ~Shader() = default;
+
+        //------------------------------------------------------------
+        // Factory
+        //------------------------------------------------------------
+
+        static std::shared_ptr<Shader> Create(
+            const std::string& filepath);
+
+        static std::shared_ptr<Shader> Create(
+            const std::string& name,
             const std::string& vertexSource,
             const std::string& fragmentSource);
 
-        bool LoadFromFiles(
-            const std::string& vertexPath,
-            const std::string& fragmentPath);
+        //------------------------------------------------------------
+        // Binding
+        //------------------------------------------------------------
 
-        void Bind() const;
-        void Unbind() const;
+        virtual void Bind() const = 0;
 
-        // =====================
+        virtual void Unbind() const = 0;
+
+        //------------------------------------------------------------
+        // Information
+        //------------------------------------------------------------
+
+        virtual const std::string& GetName() const = 0;
+
+        //------------------------------------------------------------
         // Uniforms
-        // =====================
+        //------------------------------------------------------------
 
-        void SetInt(
+        virtual void SetInt(
             const std::string& name,
-            int value);
+            int value) = 0;
 
-        void SetFloat(
+        virtual void SetIntArray(
             const std::string& name,
-            float value);
+            int* values,
+            uint32_t count) = 0;
 
-        void SetVec2(
+        virtual void SetFloat(
             const std::string& name,
-            float x,
-            float y);
+            float value) = 0;
 
-        void SetVec3(
+        virtual void SetFloat2(
             const std::string& name,
-            float x,
-            float y,
-            float z);
+            const glm::vec2& value) = 0;
 
-        void SetVec4(
+        virtual void SetFloat3(
             const std::string& name,
-            float x,
-            float y,
-            float z,
-            float w);
+            const glm::vec3& value) = 0;
 
-        unsigned int GetRendererID() const
-        {
-            return m_RendererID;
-        }
+        virtual void SetFloat4(
+            const std::string& name,
+            const glm::vec4& value) = 0;
 
-    private:
-        unsigned int CompileShader(
-            unsigned int type,
-            const std::string& source);
+        virtual void SetMat3(
+            const std::string& name,
+            const glm::mat3& matrix) = 0;
 
-        int GetUniformLocation(
-            const std::string& name);
-
-    private:
-        unsigned int m_RendererID;
+        virtual void SetMat4(
+            const std::string& name,
+            const glm::mat4& matrix) = 0;
     };
+
 }

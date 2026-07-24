@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstdint>
+#include <memory>
+
 #include "Aether/Renderer/BufferLayout.h"
 
 namespace Aether
@@ -7,32 +10,43 @@ namespace Aether
     class VertexBuffer
     {
     public:
-        VertexBuffer(const void* vertices, unsigned int size);
-        ~VertexBuffer();
 
-        VertexBuffer(const VertexBuffer&) = delete;
-        VertexBuffer& operator=(const VertexBuffer&) = delete;
+        virtual ~VertexBuffer() = default;
 
-        void Bind() const;
-        void Unbind() const;
+        //----------------------------------------------------------
+        // Factory
+        //----------------------------------------------------------
 
-        void SetLayout(const BufferLayout& layout)
-        {
-            m_Layout = layout;
-        }
+        // Create a static vertex buffer with initial data.
+        static std::shared_ptr<VertexBuffer> Create(
+            const void* vertices,
+            uint32_t size);
 
-        const BufferLayout& GetLayout() const
-        {
-            return m_Layout;
-        }
+        // Create a dynamic vertex buffer.
+        static std::shared_ptr<VertexBuffer> Create(
+            uint32_t size);
 
-        unsigned int GetRendererID() const
-        {
-            return m_RendererID;
-        }
+        //----------------------------------------------------------
+        // Bind / Unbind
+        //----------------------------------------------------------
 
-    private:
-        unsigned int m_RendererID;
-        BufferLayout m_Layout;
+        virtual void Bind() const = 0;
+        virtual void Unbind() const = 0;
+
+        //----------------------------------------------------------
+        // Data
+        //----------------------------------------------------------
+
+        virtual void SetData(
+            const void* data,
+            uint32_t size) = 0;
+
+        //----------------------------------------------------------
+        // Layout
+        //----------------------------------------------------------
+
+        virtual const BufferLayout& GetLayout() const = 0;
+        virtual void SetLayout(
+            const BufferLayout& layout) = 0;
     };
 }

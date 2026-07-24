@@ -1,20 +1,45 @@
-#include <GLFW/glfw3.h>
-
 #include "Aether/Core/Time.h"
 
 namespace Aether
 {
+    Time::TimePoint Time::s_StartTime;
+    Time::TimePoint Time::s_LastFrameTime;
+
     float Time::s_DeltaTime = 0.0f;
-    float Time::s_LastFrame = 0.0f;
-    float Time::s_Time = 0.0f;
+    float Time::s_TotalTime = 0.0f;
+    float Time::s_FPS = 0.0f;
+
+    uint64_t Time::s_FrameCount = 0;
+
+    void Time::Init()
+    {
+        s_StartTime = Clock::now();
+        s_LastFrameTime = s_StartTime;
+
+        s_DeltaTime = 0.0f;
+        s_TotalTime = 0.0f;
+        s_FPS = 0.0f;
+        s_FrameCount = 0;
+    }
 
     void Time::Update()
     {
-        s_Time = static_cast<float>(glfwGetTime());
+        TimePoint currentTime = Clock::now();
 
-        s_DeltaTime = s_Time - s_LastFrame;
+        std::chrono::duration<float> delta = currentTime - s_LastFrameTime;
+        s_DeltaTime = delta.count();
 
-        s_LastFrame = s_Time;
+        std::chrono::duration<float> elapsed = currentTime - s_StartTime;
+        s_TotalTime = elapsed.count();
+
+        s_LastFrameTime = currentTime;
+
+        ++s_FrameCount;
+
+        if (s_DeltaTime > 0.0f)
+            s_FPS = 1.0f / s_DeltaTime;
+        else
+            s_FPS = 0.0f;
     }
 
     float Time::GetDeltaTime()
@@ -24,6 +49,16 @@ namespace Aether
 
     float Time::GetTime()
     {
-        return s_Time;
+        return s_TotalTime;
+    }
+
+    uint64_t Time::GetFrameCount()
+    {
+        return s_FrameCount;
+    }
+
+    float Time::GetFPS()
+    {
+        return s_FPS;
     }
 }

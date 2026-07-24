@@ -1,33 +1,36 @@
 #pragma once
 
+#include <cstdint>
+#include <memory>
+
 namespace Aether
 {
     class IndexBuffer
     {
     public:
-        IndexBuffer(const unsigned int* indices,
-            unsigned int count);
 
-        ~IndexBuffer();
+        virtual ~IndexBuffer() = default;
 
-        IndexBuffer(const IndexBuffer&) = delete;
-        IndexBuffer& operator=(const IndexBuffer&) = delete;
+        //--------------------------------------------------------
+        // Factory
+        //--------------------------------------------------------
 
-        void Bind() const;
-        void Unbind() const;
+        static std::shared_ptr<IndexBuffer> Create(
+            const uint32_t* indices,
+            uint32_t count);
 
-        unsigned int GetCount() const
-        {
-            return m_Count;
-        }
+        //--------------------------------------------------------
+        // Bind
+        //--------------------------------------------------------
 
-        unsigned int GetRendererID() const
-        {
-            return m_RendererID;
-        }
+        virtual void Bind() const = 0;
 
-    private:
-        unsigned int m_RendererID;
-        unsigned int m_Count;
+        virtual void Unbind() const = 0;
+
+        //--------------------------------------------------------
+        // Information
+        //--------------------------------------------------------
+
+        virtual uint32_t GetCount() const = 0;
     };
 }
